@@ -1,7 +1,7 @@
 {
   "slug": "paper-core",
   "name": "paper-core",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "executa_type": "tool",
   "description": "Offline paper computation for scholarOS: citations, reference audit, compliance checks, text/PDF extraction, captions, and Markdown-to-DOCX export returned as base64 bytes.",
   "tool_id": "paper-core",

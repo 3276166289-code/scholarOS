@@ -1,0 +1,296 @@
+{
+  "name": "paper-core",
+  "version": "0.2.2",
+  "tools": [
+    {
+      "name": "references",
+      "description": "Parse BibTeX/RIS, drop duplicates, report missing fields, optionally format in a style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "BibTeX or RIS source."
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "apa",
+              "ieee",
+              "nature",
+              ""
+            ],
+            "default": ""
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compliance",
+      "description": "Pre-submission check: figure/table numbering, citation numbers, unit spacing, undefined abbreviations.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "extract_text",
+      "description": "Extract plain text from PDF, DOCX, TXT, Markdown or LaTeX.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Absolute path to the uploaded file."
+          },
+          "max_chars": {
+            "type": "integer",
+            "default": 200000
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "parse_pdf",
+      "description": "Report page count, per-page character counts and the extracted text of a PDF.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "max_pages": {
+            "type": "integer",
+            "default": 30
+          },
+          "max_chars": {
+            "type": "integer",
+            "default": 200000
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "bib_parse",
+      "description": "Parse BibTeX/RIS into structured records (type, key, fields) instead of a report.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "convert_docx",
+      "description": "Write plain text to a .docx file and return its path.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "out_dir": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string",
+            "default": "manuscript.docx"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "docx_b64",
+      "description": "Build a .docx from Markdown/plain text and return it as base64 bytes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string",
+            "default": "manuscript.docx"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "render_page",
+      "description": "Render one PDF page to PNG and return the image path and pixel size.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer",
+            "default": 1
+          },
+          "dpi": {
+            "type": "integer",
+            "default": 150
+          },
+          "out_dir": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "caption_compose",
+      "description": "Draft a figure or table caption from a number and what it shows.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "content": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "figure",
+              "table"
+            ],
+            "default": "figure"
+          },
+          "note": {
+            "type": "string",
+            "default": ""
+          }
+        },
+        "required": [
+          "number",
+          "content"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image_convert",
+      "description": "Convert an image between PNG/JPEG/WebP/TIFF, optionally capping the long side.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "target_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg",
+              "webp",
+              "tiff"
+            ],
+            "default": "png"
+          },
+          "out_dir": {
+            "type": "string"
+          },
+          "max_side": {
+            "type": "integer",
+            "default": 0
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "merge_pdf",
+      "description": "Concatenate PDFs in the given order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "paths": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "out_name": {
+            "type": "string",
+            "default": "merged.pdf"
+          },
+          "out_dir": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "paths"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cite_format",
+      "description": "Format BibTeX/RIS entries in APA 7, IEEE or Nature style.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string",
+            "enum": [
+              "apa",
+              "ieee",
+              "nature"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "style"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

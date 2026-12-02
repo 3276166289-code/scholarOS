@@ -11,9 +11,20 @@ import os
 import re
 import sys
 
+
+def _pkg_version() -> str:
+    """Read the installed package version — a literal here drifts from pyproject."""
+    try:
+        from importlib.metadata import version
+
+        return version("scholaros-paper-core")
+    except Exception:  # running from a bare source checkout
+        return "0.0.0+source"
+
+
 MANIFEST = {
     "name": "paper-core",
-    "version": "0.1.0",
+    "version": _pkg_version(),
     "tools": [
         {
             "name": "references",

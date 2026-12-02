@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "scholaros-paper-core"
-version = "0.2.1"
+version = "0.2.2"
 description = "Offline paper computation for scholarOS: parse, cite, check"
 requires-python = ">=3.10"
 dependencies = [
