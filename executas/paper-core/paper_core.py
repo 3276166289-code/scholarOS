@@ -271,7 +271,8 @@ def _names_ieee(people: list[tuple[str, str]]) -> str:
     one = lambda p: f"{_init(p[1])} {p[0]}".strip()  # noqa: E731
     if len(people) == 1:
         return one(people[0])
-    return ", ".join([one(p) for p in people[:-1]]) + f", and {one(people[-1])}"
+    parts = [one(p) for p in people]
+    return f"{parts[0]} and {parts[1]}" if len(parts) == 2 else ", ".join(parts[:-1]) + f", and {parts[-1]}"
 
 
 def _names_nature(people: list[tuple[str, str]]) -> str:
@@ -316,7 +317,7 @@ def _format_one(index: int, entry: str, data: dict, ris: bool, style: str) -> st
 
     names = _names_nature(people)
     source = journal + (f" {volume}" if volume else "") + (f", {pages}" if pages else "") + f" ({year})."
-    line = f"{names}. {title}. {source}"
+    line = f"{names.rstrip('.')}. {title}. {source}"
     return f"{line} doi:{doi}" if doi else line
 
 

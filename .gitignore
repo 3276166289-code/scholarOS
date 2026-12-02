@@ -5,3 +5,4 @@ build/
 dist/
 .anna-app/
 .anna/
+*.egg-info/
